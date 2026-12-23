@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My Passes &amp; Bookings — SportSphere{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container page-header-inner">
+    <div>
+      <p class="eyebrow">DIGITAL STADIUM WALLET</p>
+      <h1>My Ticket Passes &amp; Bookings</h1>
+      <p class="section-desc">Look up confirmed bookings by Booking ID, Pass Code, or Email. Inspect QR turnstile passes, verify gate check-in, or cancel and release seats back to live inventory.</p>
+    </div>
+    <a href="{{ url_for('index_page') }}" class="btn btn-primary">Book More Tickets</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar-card">
+      <div class="toolbar-row">
+        <input type="search" id="ticket-search-input" class="input" placeholder="Search by Booking ID (SSP-...), Pass Code (GATE-...), Fan Name, or Email..." aria-label="Search bookings" />
+        <select id="ticket-status-filter" class="select" aria-label="Filter bookings by status">
+          <option value="ALL">All Booking Statuses</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="CHECKED_IN">Checked In</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+        <button class="btn btn-secondary" id="refresh-tickets-btn">Refresh</button>
+      </div>
+    </div>
+
+    <div id="tickets-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <span>Loading ticket passes...</span>
+    </div>
+
+    <div id="tickets-list" class="passes-grid"></div>
+
+    <div id="tickets-empty" class="empty-state hidden">
+      <h3>No ticket passes match your lookup</h3>
+      <p>Book a match from the Fixtures page or clear your search filter.</p>
+      <a href="{{ url_for('index_page') }}" class="btn btn-primary">Explore Fixtures</a>
+    </div>
+  </div>
+</section>
+
+<!-- Digital Pass Modal -->
+<div class="modal-backdrop hidden" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="badge badge-emerald">DIGITAL ENTRY PASS</span>
+        <h3 id="pass-modal-title">Stadium Gate Pass</h3>
+      </div>
+      <button class="icon-close" id="close-pass-modal" aria-label="Close pass dialog">&times;</button>
+    </div>
+    <div class="modal-body" id="pass-modal-body"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="print-pass-btn">Print Pass</button>
+      <button type="button" class="btn btn-primary" id="done-pass-btn">Close</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

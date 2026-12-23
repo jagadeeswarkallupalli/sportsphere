@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Organizer Operations Console — SportSphere{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container page-header-inner">
+    <div>
+      <p class="eyebrow">STADIUM OPERATIONS &amp; EVENT MANAGEMENT</p>
+      <h1>Organizer Command Console</h1>
+      <p class="section-desc">Publish new sports events, adjust matchday status and capacity, validate turnstile gate passes, and broadcast real-time Amazon SNS advisories.</p>
+    </div>
+    <div class="header-action-group">
+      <button class="btn btn-secondary" id="open-broadcast-modal-btn">Send SNS Broadcast</button>
+      <button class="btn btn-primary" id="scroll-to-create-btn">+ Create Sports Event</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ops-grid">
+    <!-- Left Column: Gate Check-In Terminal + Event Creation Form -->
+    <div class="ops-side-col">
+      <div class="panel-card" id="gate-checkin-card">
+        <div class="panel-card-header">
+          <h3>Turnstile Gate Check-In</h3>
+          <span class="badge badge-emerald">LIVE SCANNER</span>
+        </div>
+        <p class="muted-text">Enter a Booking ID (e.g. <code>SSP-408219</code>) or Gate Pass Code (e.g. <code>GATE-408219-MCB</code>) to verify stadium admission.</p>
+        <form id="checkin-form" class="inline-form">
+          <input type="text" id="checkin-code-input" class="input mono-input" placeholder="SSP-408219 or GATE-..." required />
+          <button type="submit" class="btn btn-primary" id="checkin-submit-btn">Verify Entry</button>
+        </form>
+        <div id="checkin-result" class="checkin-result hidden"></div>
+      </div>
+
+      <div class="panel-card" id="create-event-card">
+        <div class="panel-card-header">
+          <h3 id="event-form-heading">Publish New Sports Event</h3>
+          <button type="button" class="btn-link hidden" id="cancel-edit-event-btn">Cancel Edit</button>
+        </div>
+        <form id="organizer-event-form" class="stacked-form" novalidate>
+          <input type="hidden" id="edit-event-id" value="" />
+          <div class="form-group">
+            <label for="ev-title">Event Title</label>
+            <input type="text" id="ev-title" class="input" placeholder="e.g., Super Cup Final: Delhi Dynamos vs Chennai FC" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-sport">Sport</label>
+              <select id="ev-sport" class="select" required>
+                <option value="Football">Football</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Tennis">Tennis</option>
+                <option value="Athletics">Athletics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ev-league">League / Series</label>
+              <input type="text" id="ev-league" class="input" placeholder="Continental Super League" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-home">Home Team / Group</label>
+              <input type="text" id="ev-home" class="input" placeholder="Home Squad" required />
+            </div>
+            <div class="form-group">
+              <label for="ev-away">Away Team / Opponent</label>
+              <input type="text" id="ev-away" class="input" placeholder="Away Squad" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-venue">Stadium / Arena</label>
+              <input type="text" id="ev-venue" class="input" placeholder="Nehru Stadium" required />
+            </div>
+            <div class="form-group">
+              <label for="ev-city">City</label>
+              <input type="text" id="ev-city" class="input" placeholder="Mumbai" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ev-date">Match Date</label>
+            <input type="date" id="ev-date" class="input" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-time">Kickoff / Start</label>
+              <input type="time" id="ev-time" class="input" value="19:30" required />
+            </div>
+            <div class="form-group">
+              <label for="ev-gates">Gates Open</label>
+              <input type="time" id="ev-gates" class="input" value="17:30" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-status">Event Status</label>
+              <select id="ev-status" class="select">
+                <option value="On Sale">On Sale</option>
+                <option value="Selling Fast">Selling Fast</option>
+                <option value="Gates Open">Gates Open</option>
+                <option value="Delayed">Delayed</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ev-general-price">Base General Price (&#8377;)</label>
+              <input type="number" id="ev-general-price" class="input" min="100" step="50" value="799" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ev-vip-price">VIP Box Price (&#8377;)</label>
+              <input type="number" id="ev-vip-price" class="input" min="200" step="50" value="4999" required />
+            </div>
+            <div class="form-group">
+              <label for="ev-total-seats">General Tier Capacity</label>
+              <input type="number" id="ev-total-seats" class="input" min="20" step="10" value="1500" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ev-description">Matchday Overview</label>
+            <textarea id="ev-description" class="textarea" rows="2" placeholder="Gate instructions, tournament stage, and hospitality details..."></textarea>
+          </div>
+
+          <div id="organizer-form-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="save-event-btn">Publish Event &amp; Notify SNS</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column: Live Events Inventory Table -->
+    <div class="ops-main-col">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <div>
+            <h3>Managed Fixtures &amp; Live Seat Inventory</h3>
+            <p class="muted-text">Update match status in real time or inspect remaining tier capacity.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refresh-org-events-btn">Refresh Table</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="organizer-events-table">
+            <thead>
+              <tr>
+                <th>Fixture</th>
+                <th>Venue &amp; Schedule</th>
+                <th>Inventory</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="organizer-events-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SNS Broadcast Modal -->
+<div class="modal-backdrop hidden" id="broadcast-modal" role="dialog" aria-modal="true" aria-labelledby="broadcast-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="badge badge-blue">AMAZON SNS DISPATCH</span>
+        <h3 id="broadcast-title">Send Matchday Advisory</h3>
+      </div>
+      <button class="icon-close" id="close-broadcast-modal" aria-label="Close broadcast dialog">&times;</button>
+    </div>
+    <form id="broadcast-form" class="modal-body stacked-form">
+      <div class="form-group">
+        <label for="bc-event">Target Event (Optional)</label>
+        <select id="bc-event" class="select">
+          <option value="">All Stadium Venues</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bc-type">Advisory Type</label>
+        <select id="bc-type" class="select">
+          <option value="MATCHDAY_ALERT">MATCHDAY_ALERT</option>
+          <option value="GATE_UPDATE">GATE_UPDATE</option>
+          <option value="WEATHER_ADVISORY">WEATHER_ADVISORY</option>
+          <option value="SCHEDULE_CHANGE">SCHEDULE_CHANGE</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bc-subject">SNS Subject</label>
+        <input type="text" id="bc-subject" class="input" placeholder="e.g., Gates 1-6 Open Early for Derby Kickoff" required />
+      </div>
+      <div class="form-group">
+        <label for="bc-message">Message Body</label>
+        <textarea id="bc-message" class="textarea" rows="3" placeholder="Enter advisory details for spectators and stadium staff..." required></textarea>
+      </div>
+      <div id="broadcast-error" class="form-error hidden"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-broadcast-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submit-broadcast-btn">Publish to SNS</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

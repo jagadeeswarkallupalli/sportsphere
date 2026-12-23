@@ -1,0 +1,21 @@
+[Unit]
+Description=SportSphere Gunicorn Flask Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/sportsphere
+Environment="PATH=/opt/sportsphere/.venv/bin"
+Environment="SPORTSPHERE_MODE=aws"
+Environment="AWS_REGION=ap-south-1"
+Environment="DYNAMODB_EVENTS_TABLE=SportSphere_Events"
+Environment="DYNAMODB_BOOKINGS_TABLE=SportSphere_Bookings"
+Environment="DYNAMODB_NOTIFICATIONS_TABLE=SportSphere_Notifications"
+Environment="SNS_TOPIC_ARN=arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:SportSphere-MatchdayAlerts"
+ExecStart=/opt/sportsphere/.venv/bin/gunicorn --workers 3 --bind 0.0.0.0:5000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

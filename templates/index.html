@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}SportSphere — Live Sports Fixtures & Stadium Ticketing{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="hero-media">
+    <img src="{{ url_for('static', filename='images/hero_stadium.jpg') }}" alt="Floodlit Championship Stadium" />
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <p class="eyebrow">CLOUD-NATIVE MATCHDAY TICKETING</p>
+      <h1>Reserve verified stadium seats in seconds.</h1>
+      <p class="hero-subtitle">
+        Explore premier football, cricket, basketball, tennis, and athletics fixtures with live tier inventory, instant e-ticket pass generation, and real-time Amazon SNS alerts.
+      </p>
+      <div class="hero-actions">
+        <a href="#fixtures-section" class="btn btn-primary" id="hero-browse-btn">Browse Live Fixtures</a>
+        <a href="{{ url_for('tickets_page') }}" class="btn btn-ghost-light" id="hero-passes-btn">Open My Ticket Passes</a>
+      </div>
+    </div>
+    <div class="hero-metrics" id="hero-kpis">
+      <div class="metric-tile">
+        <span class="metric-label">Active Events</span>
+        <strong class="metric-value" id="kpi-events">--</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Seats Available</span>
+        <strong class="metric-value" id="kpi-available">--</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Tickets Issued</span>
+        <strong class="metric-value" id="kpi-sold">--</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">SNS Alerts Sent</span>
+        <strong class="metric-value" id="kpi-notifications">--</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fixtures-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Upcoming Sports Fixtures</h2>
+        <p class="section-desc">Filter by sport, status, venue, or team matchup and click any event to open the interactive stadium seating selector.</p>
+      </div>
+      <div class="search-controls">
+        <div class="search-input-wrap">
+          <input type="search" id="event-search-input" class="input" placeholder="Search team, stadium, city, or league..." aria-label="Search sports events" />
+        </div>
+        <select id="event-status-filter" class="select" aria-label="Filter by event status">
+          <option value="All">All Statuses</option>
+          <option value="On Sale">On Sale</option>
+          <option value="Selling Fast">Selling Fast</option>
+          <option value="Gates Open">Gates Open</option>
+          <option value="Delayed">Delayed</option>
+          <option value="Sold Out">Sold Out</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sport-filter-bar" id="sport-filter-bar" role="tablist" aria-label="Filter events by sport">
+      <button class="filter-chip active" data-sport="All" id="filter-sport-all">All Sports</button>
+      <button class="filter-chip" data-sport="Football" id="filter-sport-football">Football</button>
+      <button class="filter-chip" data-sport="Cricket" id="filter-sport-cricket">Cricket</button>
+      <button class="filter-chip" data-sport="Basketball" id="filter-sport-basketball">Basketball</button>
+      <button class="filter-chip" data-sport="Tennis" id="filter-sport-tennis">Tennis</button>
+      <button class="filter-chip" data-sport="Athletics" id="filter-sport-athletics">Athletics</button>
+    </div>
+
+    <div id="events-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <span>Loading live stadium inventory...</span>
+    </div>
+
+    <div id="events-grid" class="events-grid"></div>
+
+    <div id="events-empty" class="empty-state hidden">
+      <h3>No matching fixtures found</h3>
+      <p>Try clearing your search filter or create a new event from Organizer Ops.</p>
+      <button class="btn btn-secondary" id="reset-filters-btn">Clear Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Stadium Tier Booking Modal -->
+<div class="modal-backdrop hidden" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+  <div class="modal-card modal-wide">
+    <div class="modal-header">
+      <div>
+        <span class="badge badge-sport" id="modal-event-sport">Sport</span>
+        <h3 id="modal-event-title">Event Title</h3>
+        <p class="modal-subtitle" id="modal-event-meta">Venue &middot; Date &middot; Gates</p>
+      </div>
+      <button class="icon-close" id="close-booking-modal" aria-label="Close booking dialog">&times;</button>
+    </div>
+
+    <div class="modal-body booking-layout" id="booking-form-view">
+      <div class="stadium-map-panel">
+        <div class="panel-heading">
+          <h4>1. Select Stadium Zone</h4>
+          <span class="hint-text">Click a bowl ring or tier card</span>
+        </div>
+        <div class="stadium-svg-wrap">
+          <svg viewBox="0 0 360 250" class="stadium-bowl-svg" id="stadium-bowl-svg" aria-label="Interactive Stadium Seating Map">
+            <!-- Outer General Stand -->
+            <rect x="14" y="14" width="332" height="222" rx="68" class="bowl-zone" data-tier="general_stand" id="svg-tier-general_stand"/>
+            <text x="180" y="34" text-anchor="middle" class="bowl-label">GENERAL STAND</text>
+
+            <!-- Lower Bowl Sideline -->
+            <rect x="44" y="42" width="272" height="166" rx="50" class="bowl-zone" data-tier="lower_sideline" id="svg-tier-lower_sideline"/>
+            <text x="180" y="61" text-anchor="middle" class="bowl-label">LOWER SIDELINE</text>
+
+            <!-- Club Pavilion -->
+            <rect x="74" y="70" width="212" height="110" rx="34" class="bowl-zone" data-tier="club_pavilion" id="svg-tier-club_pavilion"/>
+            <text x="180" y="89" text-anchor="middle" class="bowl-label">CLUB PAVILION</text>
+
+            <!-- VIP Box Strip -->
+            <rect x="108" y="183" width="144" height="24" rx="8" class="bowl-zone vip-strip" data-tier="vip_box" id="svg-tier-vip_box"/>
+            <text x="180" y="199" text-anchor="middle" class="bowl-label vip-label">VIP HOSPITALITY</text>
+
+            <!-- Field / Pitch -->
+            <rect x="104" y="97" width="152" height="68" rx="10" fill="#0B6E4F" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="180" y1="97" x2="180" y2="165" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.7"/>
+            <circle cx="180" cy="131" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.7"/>
+            <text x="180" y="135" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="1.5">ARENA PITCH</text>
+          </svg>
+        </div>
+
+        <div class="tier-list" id="modal-tier-list"></div>
+      </div>
+
+      <form class="booking-form-panel" id="booking-form" novalidate>
+        <div class="panel-heading">
+          <h4>2. Spectator &amp; SNS Alert Details</h4>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-fan-name">Spectator Full Name</label>
+          <input type="text" id="booking-fan-name" class="input" placeholder="e.g., Priya Nair" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="booking-fan-email">Email (E-Ticket Receipt)</label>
+            <input type="email" id="booking-fan-email" class="input" placeholder="fan@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-fan-phone">Mobile (SNS Match Alerts)</label>
+            <input type="tel" id="booking-fan-phone" class="input" placeholder="+91 98201 44210" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="booking-quantity">Ticket Quantity (1–8)</label>
+            <select id="booking-quantity" class="select">
+              <option value="1">1 Ticket</option>
+              <option value="2" selected>2 Tickets</option>
+              <option value="3">3 Tickets</option>
+              <option value="4">4 Tickets</option>
+              <option value="5">5 Tickets</option>
+              <option value="6">6 Tickets</option>
+              <option value="7">7 Tickets</option>
+              <option value="8">8 Tickets</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Selected Zone</label>
+            <div class="readonly-pill" id="selected-tier-summary">Select a tier</div>
+          </div>
+        </div>
+
+        <div class="price-breakdown">
+          <div class="price-row">
+            <span>Tickets Subtotal</span>
+            <span id="summary-subtotal">&#8377;0.00</span>
+          </div>
+          <div class="price-row">
+            <span>Platform &amp; Gate Fee (5%)</span>
+            <span id="summary-fee">&#8377;0.00</span>
+          </div>
+          <div class="price-row price-total">
+            <span>Total Payable</span>
+            <strong id="summary-total">&#8377;0.00</strong>
+          </div>
+        </div>
+
+        <div id="booking-error" class="form-error hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-booking-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="confirm-booking-btn">Confirm &amp; Issue Pass</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmation Digital Pass View -->
+    <div class="modal-body hidden" id="booking-success-view">
+      <div class="confirmation-banner">
+        <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+        <div>
+          <h4>Tickets Confirmed &amp; SNS Notification Dispatched</h4>
+          <p id="confirm-sns-meta">Booking saved and real-time confirmation sent.</p>
+        </div>
+      </div>
+
+      <div id="confirmed-pass-preview" class="pass-preview-wrap"></div>
+
+      <div class="modal-actions">
+        <a href="{{ url_for('tickets_page') }}" class="btn btn-secondary" id="view-in-wallet-btn">Open in My Passes</a>
+        <button type="button" class="btn btn-primary" id="done-booking-btn">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

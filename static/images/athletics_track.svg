@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Athletics Championship Track Stadium">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="55%" stop-color="#1A2C4E"/>
+      <stop offset="100%" stop-color="#2D4A6E"/>
+    </linearGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F6B4A"/>
+      <stop offset="100%" stop-color="#178A5F"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B94726"/>
+      <stop offset="50%" stop-color="#D15430"/>
+      <stop offset="100%" stop-color="#A83C1E"/>
+    </linearGradient>
+    <radialGradient id="flood1" cx="0.2" cy="0.15" r="0.45">
+      <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flood2" cx="0.8" cy="0.15" r="0.45">
+      <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFF7D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#flood1)"/>
+  <rect width="1280" height="720" fill="url(#flood2)"/>
+  <!-- Stadium Canopy & Bowl -->
+  <path d="M0,250 Q640,140 1280,250 L1280,380 L0,380 Z" fill="#131F35"/>
+  <path d="M0,260 Q640,165 1280,260" fill="none" stroke="#3E577D" stroke-width="6"/>
+  <path d="M40,340 Q640,245 1240,340 L1240,420 L40,420 Z" fill="#1F304D"/>
+  <!-- Floodlight Towers -->
+  <g fill="#E8EEF8">
+    <rect x="230" y="75" width="76" height="36" rx="4"/>
+    <rect x="974" y="75" width="76" height="36" rx="4"/>
+    <line x1="268" y1="111" x2="268" y2="215" stroke="#536C91" stroke-width="6"/>
+    <line x1="1012" y1="111" x2="1012" y2="215" stroke="#536C91" stroke-width="6"/>
+  </g>
+  <!-- Stadium Oval Track -->
+  <ellipse cx="640" cy="545" rx="610" ry="205" fill="url(#track)" stroke="#F4EFEA" stroke-width="4"/>
+  <ellipse cx="640" cy="545" rx="560" ry="182" fill="none" stroke="#F4EFEA" stroke-width="2.5" stroke-opacity="0.85"/>
+  <ellipse cx="640" cy="545" rx="510" ry="159" fill="none" stroke="#F4EFEA" stroke-width="2.5" stroke-opacity="0.85"/>
+  <ellipse cx="640" cy="545" rx="460" ry="136" fill="none" stroke="#F4EFEA" stroke-width="2.5" stroke-opacity="0.85"/>
+  <ellipse cx="640" cy="545" rx="410" ry="113" fill="url(#turf)" stroke="#F4EFEA" stroke-width="4"/>
+  <!-- Infield markings -->
+  <rect x="380" y="510" width="520" height="70" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.45"/>
+  <line x1="640" y1="432" x2="640" y2="658" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.35"/>
+  <!-- Finish Line -->
+  <line x1="640" y1="658" x2="640" y2="750" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="10,8"/>
+</svg>

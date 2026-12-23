@@ -1,0 +1,25 @@
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & local secrets (never commit credentials)
+.env
+.env.*
+!.env.example
+
+# Local runtime & demo database state
+instance/*.db
+instance/*.sqlite
+instance/*.log
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

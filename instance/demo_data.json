@@ -1,0 +1,504 @@
+{
+  "events": [
+    {
+      "event_id": "EVT-2026-101",
+      "title": "Premier Champions Cup: Mumbai City vs Bengaluru FC",
+      "sport": "Football",
+      "league": "Continental Super League",
+      "home_team": "Mumbai City FC",
+      "away_team": "Bengaluru FC",
+      "venue": "DY Patil Stadium",
+      "city": "Mumbai",
+      "event_date": "2026-12-28",
+      "event_time": "19:30",
+      "gates_open": "17:30",
+      "status": "Selling Fast",
+      "image_url": "/static/images/football_match.jpg",
+      "description": "High-stakes knockout clash under floodlights featuring two of the league's highest-scoring attacking sides with full fan-zone hospitality.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "VIP Hospitality Lounge",
+          "section": "West Executive Box",
+          "price": 5499.0,
+          "total_seats": 120,
+          "available_seats": 18
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Club Pavilion",
+          "section": "Lower West Stand",
+          "price": 2799.0,
+          "total_seats": 450,
+          "available_seats": 94
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Lower Bowl Sideline",
+          "section": "East Touchline",
+          "price": 1499.0,
+          "total_seats": 1200,
+          "available_seats": 312
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "General Supporters Stand",
+          "section": "North & South Curves",
+          "price": 799.0,
+          "total_seats": 2400,
+          "available_seats": 638
+        }
+      ],
+      "total_capacity": 4170,
+      "available_seats": 1062,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:48:20Z"
+    },
+    {
+      "event_id": "EVT-2026-102",
+      "title": "T20 Night Clash: Royal Strikers vs Deccan Titans",
+      "sport": "Cricket",
+      "league": "Apex T20 Premier Series",
+      "home_team": "Royal Strikers",
+      "away_team": "Deccan Titans",
+      "venue": "M. Chinnaswamy Arena",
+      "city": "Bengaluru",
+      "event_date": "2026-12-30",
+      "event_time": "19:00",
+      "gates_open": "16:30",
+      "status": "On Sale",
+      "image_url": "/static/images/cricket_match.jpg",
+      "description": "Prime-time T20 fixture featuring power-play fireworks, drone light halftime show, and express QR turnstile entry across all 12 stadium gates.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "Corporate Skybox",
+          "section": "Pavilion Terrace",
+          "price": 6999.0,
+          "total_seats": 150,
+          "available_seats": 42
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Grand Members Stand",
+          "section": "Lower Pavilion",
+          "price": 3499.0,
+          "total_seats": 600,
+          "available_seats": 215
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Boundary Sightline",
+          "section": "Mid-Wicket East",
+          "price": 1999.0,
+          "total_seats": 1500,
+          "available_seats": 580
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "Upper Bowl General",
+          "section": "North & South Upper",
+          "price": 999.0,
+          "total_seats": 3000,
+          "available_seats": 1410
+        }
+      ],
+      "total_capacity": 5250,
+      "available_seats": 2247,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "event_id": "EVT-2026-103",
+      "title": "Pro Hardwood Finals: Metro Kings vs Coastal Hawks",
+      "sport": "Basketball",
+      "league": "National Basketball Invitational",
+      "home_team": "Metro Kings",
+      "away_team": "Coastal Hawks",
+      "venue": "Indira Gandhi Indoor Arena",
+      "city": "New Delhi",
+      "event_date": "2027-01-03",
+      "event_time": "20:00",
+      "gates_open": "18:30",
+      "status": "Selling Fast",
+      "image_url": "/static/images/basketball_arena.jpg",
+      "description": "Championship Game 5 inside a climate-controlled 14,000-seat arena with courtside VIP access and synchronized LED perimeter displays.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "Courtside Baseline",
+          "section": "Floor Row A-B",
+          "price": 7499.0,
+          "total_seats": 80,
+          "available_seats": 9
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Arena Club Tier",
+          "section": "Section 102-108",
+          "price": 3299.0,
+          "total_seats": 500,
+          "available_seats": 88
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Lower Bowl Center",
+          "section": "Section 110-124",
+          "price": 1799.0,
+          "total_seats": 1100,
+          "available_seats": 274
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "Balcony Bowl",
+          "section": "Section 201-230",
+          "price": 899.0,
+          "total_seats": 1800,
+          "available_seats": 715
+        }
+      ],
+      "total_capacity": 3480,
+      "available_seats": 1086,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "event_id": "EVT-2026-104",
+      "title": "Asia Pacific Open: Men's & Women's Singles Semifinals",
+      "sport": "Tennis",
+      "league": "World Tour 500",
+      "home_team": "Session A Semifinalists",
+      "away_team": "Evening Showdown",
+      "venue": "Centre Court Complex",
+      "city": "Chennai",
+      "event_date": "2027-01-08",
+      "event_time": "17:30",
+      "gates_open": "15:30",
+      "status": "On Sale",
+      "image_url": "/static/images/tennis_open.jpg",
+      "description": "Back-to-back twilight semifinals on championship blue hardcourt, including all-day entry to outer practice courts and player autograph plaza.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "Player Box Hospitality",
+          "section": "Baseline Box",
+          "price": 5999.0,
+          "total_seats": 100,
+          "available_seats": 34
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Umpire Side Club",
+          "section": "Lower West Bowl",
+          "price": 2999.0,
+          "total_seats": 400,
+          "available_seats": 162
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Lower Court Bowl",
+          "section": "East & South Tiers",
+          "price": 1599.0,
+          "total_seats": 900,
+          "available_seats": 420
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "Upper Terrace",
+          "section": "Upper Ring",
+          "price": 750.0,
+          "total_seats": 1400,
+          "available_seats": 890
+        }
+      ],
+      "total_capacity": 2800,
+      "available_seats": 1506,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "event_id": "EVT-2026-105",
+      "title": "Diamond Track & Field Invitational",
+      "sport": "Athletics",
+      "league": "Continental Athletics Tour",
+      "home_team": "Sprint & Relay Finals",
+      "away_team": "Field Champions",
+      "venue": "Jawaharlal Nehru Olympic Stadium",
+      "city": "Hyderabad",
+      "event_date": "2027-01-14",
+      "event_time": "18:00",
+      "gates_open": "16:00",
+      "status": "On Sale",
+      "image_url": "/static/images/athletics_track.svg",
+      "description": "An evening of 100m sprint finals, 4x400m national relays, pole vault, and javelin medal ceremonies under certified championship floodlights.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "Finish Line VIP Deck",
+          "section": "Finish Straight",
+          "price": 3999.0,
+          "total_seats": 100,
+          "available_seats": 56
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Home Straight Grandstand",
+          "section": "West Main Stand",
+          "price": 1899.0,
+          "total_seats": 500,
+          "available_seats": 290
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Backstretch Trackside",
+          "section": "East Stand",
+          "price": 999.0,
+          "total_seats": 1000,
+          "available_seats": 610
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "Curve General Admission",
+          "section": "North & South Bends",
+          "price": 499.0,
+          "total_seats": 2000,
+          "available_seats": 1450
+        }
+      ],
+      "total_capacity": 3600,
+      "available_seats": 2406,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "event_id": "EVT-2026-106",
+      "title": "Federation Cup Derby: Kolkata Mariners vs Goa United",
+      "sport": "Football",
+      "league": "National Knockout Cup",
+      "home_team": "Kolkata Mariners",
+      "away_team": "Goa United",
+      "venue": "Salt Lake Stadium",
+      "city": "Kolkata",
+      "event_date": "2027-01-20",
+      "event_time": "19:45",
+      "gates_open": "17:15",
+      "status": "Gates Open",
+      "image_url": "/static/images/hero_stadium.jpg",
+      "description": "Historic knockout semifinal with pre-match fan march, live SNS gate-traffic updates, and contactless turnstile admission.",
+      "tiers": [
+        {
+          "tier_id": "vip_box",
+          "name": "Champions Suite",
+          "section": "VIP Block A",
+          "price": 4999.0,
+          "total_seats": 140,
+          "available_seats": 29
+        },
+        {
+          "tier_id": "club_pavilion",
+          "name": "Premier West Tier",
+          "section": "Block B1-B4",
+          "price": 2499.0,
+          "total_seats": 550,
+          "available_seats": 145
+        },
+        {
+          "tier_id": "lower_sideline",
+          "name": "Midfield Lower Bowl",
+          "section": "Block C1-C8",
+          "price": 1299.0,
+          "total_seats": 1400,
+          "available_seats": 488
+        },
+        {
+          "tier_id": "general_stand",
+          "name": "Gallery Upper Stand",
+          "section": "North/South Gallery",
+          "price": 599.0,
+          "total_seats": 2800,
+          "available_seats": 1120
+        }
+      ],
+      "total_capacity": 4890,
+      "available_seats": 1782,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "SSP-4B805D",
+      "event_id": "EVT-2026-101",
+      "event_title": "Premier Champions Cup: Mumbai City vs Bengaluru FC",
+      "sport": "Football",
+      "venue": "DY Patil Stadium, Mumbai",
+      "event_date": "2026-12-28",
+      "event_time": "19:30",
+      "gates_open": "17:30",
+      "fan_name": "vdkwg",
+      "fan_email": "dheekshithgajulapalli@gmail.com",
+      "fan_phone": "9391614066",
+      "tier_id": "general_stand",
+      "tier_name": "General Supporters Stand",
+      "section": "North & South Curves",
+      "quantity": 2,
+      "unit_price": 799.0,
+      "service_fee": 79.9,
+      "total_amount": 1677.9,
+      "seat_numbers": [
+        "NOR-1861",
+        "NOR-1862"
+      ],
+      "booking_status": "CONFIRMED",
+      "pass_code": "GATE-4B805D-MCB",
+      "checked_in_at": null,
+      "created_at": "2026-12-23T09:48:20Z",
+      "updated_at": "2026-12-23T09:48:20Z"
+    },
+    {
+      "booking_id": "SSP-408219",
+      "event_id": "EVT-2026-101",
+      "event_title": "Premier Champions Cup: Mumbai City vs Bengaluru FC",
+      "sport": "Football",
+      "venue": "DY Patil Stadium, Mumbai",
+      "event_date": "2026-12-28",
+      "event_time": "19:30",
+      "gates_open": "17:30",
+      "fan_name": "Aarav Sharma",
+      "fan_email": "aarav.sharma@example.com",
+      "fan_phone": "+91 98201 44210",
+      "tier_id": "club_pavilion",
+      "tier_name": "Club Pavilion",
+      "section": "Lower West Stand",
+      "quantity": 2,
+      "unit_price": 2799.0,
+      "service_fee": 279.9,
+      "total_amount": 5877.9,
+      "seat_numbers": [
+        "LWS-104",
+        "LWS-105"
+      ],
+      "booking_status": "CONFIRMED",
+      "pass_code": "GATE-408219-MCB",
+      "checked_in_at": null,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "booking_id": "SSP-519034",
+      "event_id": "EVT-2026-102",
+      "event_title": "T20 Night Clash: Royal Strikers vs Deccan Titans",
+      "sport": "Cricket",
+      "venue": "M. Chinnaswamy Arena, Bengaluru",
+      "event_date": "2026-12-30",
+      "event_time": "19:00",
+      "gates_open": "16:30",
+      "fan_name": "Priya Nair",
+      "fan_email": "priya.nair@example.com",
+      "fan_phone": "+91 98450 77812",
+      "tier_id": "lower_sideline",
+      "tier_name": "Boundary Sightline",
+      "section": "Mid-Wicket East",
+      "quantity": 3,
+      "unit_price": 1999.0,
+      "service_fee": 299.85,
+      "total_amount": 6296.85,
+      "seat_numbers": [
+        "MWE-211",
+        "MWE-212",
+        "MWE-213"
+      ],
+      "booking_status": "CONFIRMED",
+      "pass_code": "GATE-519034-RST",
+      "checked_in_at": null,
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "booking_id": "SSP-612880",
+      "event_id": "EVT-2026-106",
+      "event_title": "Federation Cup Derby: Kolkata Mariners vs Goa United",
+      "sport": "Football",
+      "venue": "Salt Lake Stadium, Kolkata",
+      "event_date": "2027-01-20",
+      "event_time": "19:45",
+      "gates_open": "17:15",
+      "fan_name": "Rohan Verma",
+      "fan_email": "rohan.verma@example.com",
+      "fan_phone": "+91 98302 19540",
+      "tier_id": "vip_box",
+      "tier_name": "Champions Suite",
+      "section": "VIP Block A",
+      "quantity": 1,
+      "unit_price": 4999.0,
+      "service_fee": 249.95,
+      "total_amount": 5248.95,
+      "seat_numbers": [
+        "VIP-012"
+      ],
+      "booking_status": "CHECKED_IN",
+      "pass_code": "GATE-612880-KMG",
+      "checked_in_at": "2026-12-23T09:46:03Z",
+      "created_at": "2026-12-23T09:46:03Z",
+      "updated_at": "2026-12-23T09:46:03Z"
+    }
+  ],
+  "notifications": [
+    {
+      "notification_id": "NTF-AD976D95",
+      "event_id": "EVT-2026-101",
+      "booking_id": "SSP-4B805D",
+      "notification_type": "BOOKING_CONFIRMED",
+      "subject": "[SportSphere] Ticket Confirmed: Premier Champions Cup: Mumbai City vs Bengaluru FC (SSP-4B805D)",
+      "message": "Confirmed 2x General Supporters Stand (NOR-1861, NOR-1862) for vdkwg at DY Patil Stadium, Mumbai on 2026-12-28 19:30. Pass Code: GATE-4B805D-MCB.",
+      "recipient": "dheekshithgajulapalli@gmail.com",
+      "channel": "SNS_LOCAL_SIM",
+      "sns_message_id": "sim-sns-25e55eebddb1",
+      "topic_arn": "arn:aws:sns:ap-south-1:000000000000:SportSphere-MatchdayAlerts-LocalSim",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "created_at": "2026-12-23T09:48:20Z"
+    },
+    {
+      "notification_id": "NTF-1001",
+      "event_id": "EVT-2026-101",
+      "booking_id": "SSP-408219",
+      "notification_type": "BOOKING_CONFIRMED",
+      "subject": "[SportSphere] Ticket Confirmed: Premier Champions Cup (SSP-408219)",
+      "message": "Confirmed 2x Club Pavilion seats (LWS-104, LWS-105) for Aarav Sharma at DY Patil Stadium, Mumbai on 2026-12-28 19:30.",
+      "recipient": "aarav.sharma@example.com",
+      "channel": "SNS_LOCAL_SIM",
+      "sns_message_id": "sim-sns-a104f9c2-408219",
+      "topic_arn": "arn:aws:sns:ap-south-1:000000000000:SportSphere-MatchdayAlerts-LocalSim",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "created_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "notification_id": "NTF-1002",
+      "event_id": "EVT-2026-106",
+      "booking_id": "SSP-612880",
+      "notification_type": "GATE_CHECKIN",
+      "subject": "[SportSphere] Turnstile Check-In Verified (SSP-612880)",
+      "message": "Spectator Rohan Verma (VIP Block A, Seat VIP-012) checked in at Salt Lake Stadium.",
+      "recipient": "rohan.verma@example.com",
+      "channel": "SNS_LOCAL_SIM",
+      "sns_message_id": "sim-sns-b208e1d9-612880",
+      "topic_arn": "arn:aws:sns:ap-south-1:000000000000:SportSphere-MatchdayAlerts-LocalSim",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "created_at": "2026-12-23T09:46:03Z"
+    },
+    {
+      "notification_id": "NTF-1003",
+      "event_id": "EVT-2026-106",
+      "booking_id": null,
+      "notification_type": "MATCHDAY_ALERT",
+      "subject": "[SportSphere] Gates Open: Salt Lake Stadium Derby",
+      "message": "Turnstiles Gates 1-8 are now open for Federation Cup Derby. Please keep digital pass QR ready.",
+      "recipient": "All Event Subscribers",
+      "channel": "SNS_LOCAL_SIM",
+      "sns_message_id": "sim-sns-c312d4a8-106",
+      "topic_arn": "arn:aws:sns:ap-south-1:000000000000:SportSphere-MatchdayAlerts-LocalSim",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "created_at": "2026-12-23T09:46:03Z"
+    }
+  ]
+}

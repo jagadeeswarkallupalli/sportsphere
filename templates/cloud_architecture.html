@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}AWS Architecture &amp; SNS Telemetry — SportSphere{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container page-header-inner">
+    <div>
+      <p class="eyebrow">CLOUD ARCHITECTURE &amp; OBSERVABILITY</p>
+      <h1>AWS Integration &amp; SNS Notification Stream</h1>
+      <p class="section-desc">Live runtime inspection of DynamoDB tables, Boto3 IAM credential-chain posture, and real-time Amazon SNS dispatch logs.</p>
+    </div>
+    <div class="header-action-group">
+      {% if runtime_mode == 'local' %}
+      <button class="btn btn-secondary" id="reset-demo-btn">Reset Demo Seed Data</button>
+      {% endif %}
+      <button class="btn btn-primary" id="refresh-cloud-btn">Refresh Telemetry</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cloud-cards-grid">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h3>Runtime Mode &amp; IAM Auth</h3>
+          <span class="badge {% if runtime_mode == 'aws' %}badge-emerald{% else %}badge-amber{% endif %}">
+            {{ 'AWS_CLOUD_MODE' if runtime_mode == 'aws' else 'LOCAL_DEMO_MODE' }}
+          </span>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Authentication</dt><dd>{{ diagnostics.iam_auth_method }}</dd></div>
+          <div><dt>AWS Region</dt><dd><code>{{ diagnostics.aws_region }}</code></dd></div>
+          <div><dt>Status Detail</dt><dd>{{ diagnostics.aws_reason }}</dd></div>
+          <div><dt>Hardcoded Keys</dt><dd>None (Strictly IAM / Default Provider Chain)</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h3>Amazon DynamoDB Tables</h3>
+          <span class="badge badge-blue">NOSQL</span>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Events Table</dt><dd><code>{{ diagnostics.events_table }}</code> (PK: <code>event_id</code>)</dd></div>
+          <div><dt>Bookings Table</dt><dd><code>{{ diagnostics.bookings_table }}</code> (PK: <code>booking_id</code>)</dd></div>
+          <div><dt>Notifications Table</dt><dd><code>{{ diagnostics.notifications_table }}</code> (PK: <code>notification_id</code>)</dd></div>
+          <div><dt>Consistency</dt><dd>Optimistic Conditional Locking on seat reservations</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h3>Amazon SNS Topic &amp; EC2 Host</h3>
+          <span class="badge badge-emerald">PUB / SUB</span>
+        </div>
+        <dl class="spec-list">
+          <div><dt>SNS Topic ARN</dt><dd><code class="wrap-code">{{ diagnostics.sns_topic_arn }}</code></dd></div>
+          <div><dt>Compute Target</dt><dd>Amazon EC2 (Gunicorn + Nginx + Systemd)</dd></div>
+          <div><dt>IAM Role Policy</dt><dd>Least-privilege DynamoDB CRUD + SNS Publish</dd></div>
+          <div><dt>Event Triggers</dt><dd>Booking, Cancellation, Check-In, Event Update, Advisory</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="panel-card arch-diagram-card">
+      <div class="panel-card-header">
+        <h3>SportSphere AWS Reference Flow</h3>
+        <span class="muted-text">End-to-end request, persistence, and notification pipeline</span>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-node">
+          <span class="arch-tag">CLIENT</span>
+          <strong>Spectators &amp; Organizers</strong>
+          <small>Responsive HTML5 / CSS3 / JS UI</small>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node arch-node-highlight">
+          <span class="arch-tag">AMAZON EC2 + IAM ROLE</span>
+          <strong>Flask + Boto3 App</strong>
+          <small>Instance Profile (Zero Static Keys)</small>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <span class="arch-tag">AMAZON DYNAMODB</span>
+          <strong>3 NoSQL Tables</strong>
+          <small>Events, Bookings, Notifications</small>
+        </div>
+        <div class="arch-arrow">+</div>
+        <div class="arch-node">
+          <span class="arch-tag">AMAZON SNS</span>
+          <strong>Matchday Alerts Topic</strong>
+          <small>Email / SMS / Ops Subscribers</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live SNS Dispatch Log -->
+    <div class="panel-card">
+      <div class="panel-card-header">
+        <div>
+          <h3>SNS Notification Dispatch Feed</h3>
+          <p class="muted-text">Every booking, cancellation, turnstile check-in, and organizer advisory is logged with its SNS MessageId.</p>
+        </div>
+        <select id="sns-type-filter" class="select select-sm" aria-label="Filter notifications by type">
+          <option value="ALL">All Event Types</option>
+          <option value="BOOKING_CONFIRMED">BOOKING_CONFIRMED</option>
+          <option value="BOOKING_CANCELLED">BOOKING_CANCELLED</option>
+          <option value="GATE_CHECKIN">GATE_CHECKIN</option>
+          <option value="EVENT_CREATED">EVENT_CREATED</option>
+          <option value="MATCHDAY_ALERT">MATCHDAY_ALERT</option>
+        </select>
+      </div>
+
+      <div id="sns-feed-list" class="sns-feed-list"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
