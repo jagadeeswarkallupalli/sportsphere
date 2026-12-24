@@ -13,6 +13,8 @@ import json
 import logging
 import os
 import re
+import shutil
+import tempfile
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -594,19 +596,53 @@ def build_seed_data() -> dict[str, Any]:
 # Storage Backends (Local Demo JSON Persistence vs. Amazon DynamoDB)
 # ---------------------------------------------------------------------------
 class LocalDemoStore:
-    """Thread-safe JSON-backed persistence inside instance/demo_data.json."""
+    """Thread-safe JSON-backed persistence with automatic /tmp fallback on read-only filesystems."""
 
     def __init__(self, filepath: Path) -> None:
-        self.filepath = filepath
+        self.source_filepath = filepath
+        self.filepath = self._resolve_writable_path(filepath)
+        self._memory_cache: dict[str, Any] | None = None
         self._lock = threading.RLock()
         self._ensure_initialized()
 
+    @staticmethod
+    def _is_dir_writable(directory: Path) -> bool:
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            probe = directory / f".write_probe_{os.getpid()}_{threading.get_ident()}"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink(missing_ok=True)
+            return True
+        except OSError:
+            return False
+
+    def _resolve_writable_path(self, preferred: Path) -> Path:
+        if self._is_dir_writable(preferred.parent):
+            return preferred
+        tmp_fallback = Path(tempfile.gettempdir()) / "sportsphere_demo_data.json"
+        logger.warning(
+            "Storage directory %s is read-only; using writable fallback %s",
+            preferred.parent,
+            tmp_fallback,
+        )
+        return tmp_fallback
+
     def _ensure_initialized(self) -> None:
         with self._lock:
-            self.filepath.parent.mkdir(parents=True, exist_ok=True)
             if not self.filepath.exists() or self.filepath.stat().st_size == 0:
-                self._write_unlocked(build_seed_data())
-                logger.info("Initialized SportSphere local demo database at %s", self.filepath)
+                if (
+                    self.filepath != self.source_filepath
+                    and self.source_filepath.exists()
+                    and self.source_filepath.stat().st_size > 0
+                ):
+                    try:
+                        shutil.copyfile(self.source_filepath, self.filepath)
+                        logger.info("Seeded writable demo store %s from %s", self.filepath, self.source_filepath)
+                    except OSError:
+                        self._write_unlocked(build_seed_data())
+                else:
+                    self._write_unlocked(build_seed_data())
+                    logger.info("Initialized SportSphere local demo database at %s", self.filepath)
             else:
                 try:
                     data = self._read_unlocked()
@@ -617,14 +653,35 @@ class LocalDemoStore:
                     self._write_unlocked(build_seed_data())
 
     def _read_unlocked(self) -> dict[str, Any]:
+        if self._memory_cache is not None:
+            return self._memory_cache
         with self.filepath.open("r", encoding="utf-8") as fh:
             return json.load(fh)
 
     def _write_unlocked(self, data: dict[str, Any]) -> None:
-        tmp_path = self.filepath.with_suffix(".tmp")
-        with tmp_path.open("w", encoding="utf-8") as fh:
-            json.dump(data, fh, indent=2)
-        os.replace(tmp_path, self.filepath)
+        try:
+            self.filepath.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = self.filepath.with_suffix(".tmp")
+            with tmp_path.open("w", encoding="utf-8") as fh:
+                json.dump(data, fh, indent=2)
+            os.replace(tmp_path, self.filepath)
+            self._memory_cache = None
+        except OSError as exc:
+            # Last-resort fallback if even /tmp is restricted
+            tmp_fallback = Path(tempfile.gettempdir()) / "sportsphere_demo_data.json"
+            if self.filepath != tmp_fallback:
+                try:
+                    self.filepath = tmp_fallback
+                    tmp_path = self.filepath.with_suffix(".tmp")
+                    with tmp_path.open("w", encoding="utf-8") as fh:
+                        json.dump(data, fh, indent=2)
+                    os.replace(tmp_path, self.filepath)
+                    self._memory_cache = None
+                    return
+                except OSError:
+                    pass
+            logger.warning("Filesystem write failed (%s); using in-memory store.", exc)
+            self._memory_cache = copy.deepcopy(data)
 
     def reset_seed(self) -> dict[str, Any]:
         with self._lock:
